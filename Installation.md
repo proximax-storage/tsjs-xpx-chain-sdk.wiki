@@ -1,0 +1,1 @@
+npm install tsjs-xpx-catapult-sdk
