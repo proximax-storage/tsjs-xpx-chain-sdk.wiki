@@ -1,0 +1,31 @@
+{
+  "private": true,
+  "name": "demo",
+  "version": "0.1.0-alpha.1",
+  "description": "Demo with tsjs-xpx-catapult-sdk examples.",
+  "main": "index.js",
+  "scripts": {
+    "build": "rm -rf ./dist && tsc --build tsconfig.json"
+  },
+  "keywords": [
+    "typescript",
+    "node"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proximax-storage/tsjs-xpx-catapult-sdk.wiki.git"
+  },
+  "author": {
+    "name": "Proximax",
+    "url": "https://github.com/proximax-storage"
+  },
+  "license": "Apache 2.0",
+  "dependencies": {
+    "tsjs-xpx-catapult-sdk": "0.2.0-alpha.5"
+  },
+  "devDependencies": {
+    "@types/node": "^10.0.0",
+    "ts-node": "^8.1.0",
+    "typescript": "^3.4.5"
+  }
+}
