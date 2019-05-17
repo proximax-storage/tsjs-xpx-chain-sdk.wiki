@@ -1,0 +1,1 @@
+[inspect the source](files/demo/src/demo/BasicFunctions.ts "link to source code")
