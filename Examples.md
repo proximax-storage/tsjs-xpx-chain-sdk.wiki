@@ -29,7 +29,7 @@
  - Get readable names for a set of mosaics.
  - Get an array of MosaicInfo from mosaics created under provided namespace.
 
-### [Namespace gets](https://github.com/proximax-storage/tsjs-xpx-catapult-sdk/wiki/Examples%3A-Get-Mosaic-info)
+### [Namespace gets](https://github.com/proximax-storage/tsjs-xpx-catapult-sdk/wiki/Examples%3A-Get-Namespace-info)
  - Get namespace information.
  - Get namespaces an account owns.
  - Get readable names for a set of namespaces.
