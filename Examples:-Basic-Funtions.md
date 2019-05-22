@@ -1,6 +1,5 @@
-```javascript
+```typescript
 import {Account, NetworkType, Address} from 'tsjs-xpx-catapult-sdk';
-import { } from 'js-xpx-catapult-library';
 
 const NETWORK_TYPE = NetworkType.TEST_NET;
 
