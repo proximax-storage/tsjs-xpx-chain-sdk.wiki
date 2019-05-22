@@ -1,9 +1,6 @@
 ```typescript
 import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-catapult-sdk';
-import { } from 'js-xpx-catapult-library';
 
-//const API_URL = 'http://bcstage1.xpxsirius.io:3000';
-//const NETWORK_TYPE = NetworkType.PRIVATE_TEST;
 const API_URL = 'http://localhost:3000';
 const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
