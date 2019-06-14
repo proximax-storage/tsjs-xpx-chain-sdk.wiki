@@ -28,31 +28,31 @@ If the packages are not yet available from npm, or if you want to make some chan
 
 # Dependencies
 
-## Install java-xpx-catapult-sdk
+## Install java-xpx-chain-sdk
 `$ mkdir ~/proximax && cd ~/proximax`
 
-`$ git clone git@github.com:proximax-storage/js-xpx-catapult-library.git`
+`$ git clone git@github.com:proximax-storage/js-xpx-chain-library.git`
 
-`$ cd js-xpx-catapult-library`
+`$ cd js-xpx-chain-library`
 
 `$ npm install`
 
 `$ npm run build`
 
-## Install tsjs-xpx-catapult-sdk
+## Install tsjs-xpx-chain-sdk
 `$ cd ~/proximax`
 
-`$ git clone git@github.com:proximax-storage/tsjs-xpx-catapult-sdk.git`
+`$ git clone git@github.com:proximax-storage/tsjs-xpx-chain-sdk.git`
 
-`$ cd tsjs-xpx-catapult-sdk`
+`$ cd tsjs-xpx-chain-sdk`
 
 now you have to edit package.json and replace line
 
-`    "js-xpx-catapult-library": "^0.1.0",`
+`    "js-xpx-chain-library": "^0.3.0",`
 
 with
 
-`    "js-xpx-catapult-library": "file:../js-xpx-catapult-library",`
+`    "js-xpx-chain-library": "file:../js-xpx-chain-library",`
 
 then
 
@@ -70,11 +70,11 @@ then
 
 (fill in your project info)
 
-`$ npm install --save file:../tsjs-xpx-catapult-sdk/`
+`$ npm install --save file:../tsjs-xpx-chain-sdk/`
 
 Now you should be able to use the sdk in your project, i.e. for javascript - create `index.js` file
 ```
-var sdk = require("tsjs-xpx-catapult-sdk");
+var sdk = require("tsjs-xpx-chain-sdk");
 var account = sdk.Account.generateNewAccount(sdk.NetworkType.PRIVATE_TEST);
 console.log(account);
 ```
