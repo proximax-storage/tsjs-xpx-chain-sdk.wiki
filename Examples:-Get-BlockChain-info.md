@@ -1,5 +1,5 @@
 ```typescript
-import { BlockchainHttp, NetworkType, Order, BlockchainStorageInfo } from "tsjs-xpx-catapult-sdk";
+import { BlockchainHttp, NetworkType, Order, BlockchainStorageInfo } from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
 const NETWORK_TYPE = NetworkType.MIJIN_TEST;

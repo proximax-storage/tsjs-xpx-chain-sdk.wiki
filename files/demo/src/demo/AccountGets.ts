@@ -1,5 +1,5 @@
-import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-catapult-sdk';
-import { } from 'js-xpx-catapult-library';
+import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-chain-sdk';
+import { } from 'js-xpx-chain-library';
 
 //const API_URL = 'http://bcstage1.xpxsirius.io:3000';
 //const NETWORK_TYPE = NetworkType.PRIVATE_TEST;

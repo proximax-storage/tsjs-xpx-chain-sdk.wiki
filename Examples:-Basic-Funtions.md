@@ -1,5 +1,5 @@
 ```typescript
-import {Account, NetworkType, Address} from 'tsjs-xpx-catapult-sdk';
+import {Account, NetworkType, Address} from 'tsjs-xpx-chain-sdk';
 
 const NETWORK_TYPE = NetworkType.TEST_NET;
 

@@ -1,5 +1,5 @@
 ```typescript
-import { TransferTransaction, Deadline, Account, NetworkType, TransactionHttp, Listener, PlainMessage } from 'tsjs-xpx-catapult-sdk';
+import { TransferTransaction, Deadline, Account, NetworkType, TransactionHttp, Listener, PlainMessage } from 'tsjs-xpx-chain-sdk';
 
 const transactionHttp = new TransactionHttp('http://localhost:3000');
 const listener = new Listener('http://localhost:3000');

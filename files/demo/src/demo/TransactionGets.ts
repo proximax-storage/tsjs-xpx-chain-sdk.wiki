@@ -1,4 +1,4 @@
-import { TransactionHttp, NetworkType } from "tsjs-xpx-catapult-sdk";
+import { TransactionHttp, NetworkType } from "tsjs-xpx-chain-sdk";
 import { stat } from "fs";
 
 const API_URL = 'http://bcstage1.xpxsirius.io:3000';

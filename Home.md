@@ -1,1 +1,1 @@
-ProximaX Catapult SDK for Typescript Javascript
+ProximaX Blockchain SDK for Typescript Javascript

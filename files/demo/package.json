@@ -1,19 +1,23 @@
 {
   "private": true,
   "name": "demo",
-  "version": "0.1.0-alpha.1",
-  "description": "Demo with tsjs-xpx-catapult-sdk examples.",
+  "version": "0.1.0",
+  "description": "Demo with tsjs-xpx-chain-sdk examples.",
   "main": "index.js",
   "scripts": {
-    "build": "rm -rf ./dist && tsc --build tsconfig.json"
+    "build": "rm -rf ./dist && tsc --build tsconfig.json",
+    "start": "node dist/index.js"
   },
   "keywords": [
     "typescript",
-    "node"
+    "node",
+    "blockchain",
+    "xpx",
+    "proximax"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/proximax-storage/tsjs-xpx-catapult-sdk.wiki.git"
+    "url": "https://github.com/proximax-storage/tsjs-xpx-chain-sdk.wiki.git"
   },
   "author": {
     "name": "Proximax",
@@ -21,7 +25,7 @@
   },
   "license": "Apache 2.0",
   "dependencies": {
-    "tsjs-xpx-catapult-sdk": "0.2.0-alpha.5"
+    "tsjs-xpx-chain-sdk": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^10.0.0",

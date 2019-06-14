@@ -1,5 +1,5 @@
 ```typescript
-import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-catapult-sdk';
+import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-chain-sdk';
 
 const API_URL = 'http://localhost:3000';
 const NETWORK_TYPE = NetworkType.MIJIN_TEST;

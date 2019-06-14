@@ -1,1 +1,1 @@
-npm install tsjs-xpx-catapult-sdk
+npm install tsjs-xpx-chain-sdk
