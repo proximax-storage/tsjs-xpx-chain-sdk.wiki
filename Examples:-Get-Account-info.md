@@ -1,5 +1,5 @@
 ```typescript
-import {Account, NetworkType, Address, AccountInfo, AccountHttp, TransactionHttp, PublicAccount, QueryParams, Order} from 'tsjs-xpx-chain-sdk';
+import { NetworkType, Address, AccountHttp, PublicAccount, Order } from 'tsjs-xpx-chain-sdk';
 
 const API_URL = 'http://localhost:3000';
 const NETWORK_TYPE = NetworkType.MIJIN_TEST;
@@ -119,15 +119,12 @@ const getMultisigAccountGraphInfo = () => {
     });
 }
 
-export {
-    getAccountInfoForAnAccount,
-    getAccountsInfoForDifferentAccounts,
-    getConfirmedIncomingTransactions,
-    getConfirmedOutgoingTransactions,
-    getConfirmedAllTransactions,
-    getUnconfirmedTransactions,
-    getAggregateBondedTransactions,
-    getMultisigAccountInfo,
-    getMultisigAccountGraphInfo
-}
-```
+getAccountInfoForAnAccount();
+getAccountsInfoForDifferentAccounts();
+getConfirmedIncomingTransactions();
+getConfirmedOutgoingTransactions();
+getConfirmedAllTransactions();
+getUnconfirmedTransactions();
+getAggregateBondedTransactions();
+getMultisigAccountInfo();
+getMultisigAccountGraphInfo();```

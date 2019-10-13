@@ -1,13 +1,14 @@
 ```typescript
-import { BlockchainHttp, NetworkType, Order, BlockchainStorageInfo } from "tsjs-xpx-chain-sdk";
+import { ChainHttp, Order, BlockHttp, DiagnosticHttp } from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
-const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
-const blockachainHttp = new BlockchainHttp(API_URL);
+const chainHttp = new ChainHttp(API_URL);
+const blockHttp = new BlockHttp(API_URL);
+const diagnosticHttp = new DiagnosticHttp(API_URL);
 
 const getBlockInfoForGivenBlockHeight = () => {
-    blockachainHttp.getBlockByHeight(1).subscribe(blockInfo => {
+    blockHttp.getBlockByHeight(1).subscribe(blockInfo => {
         console.log(blockInfo);
     }, error => {
         console.error(error);
@@ -17,7 +18,7 @@ const getBlockInfoForGivenBlockHeight = () => {
 };
 
 const getTransactionsFromAblock = () => {
-    blockachainHttp.getBlockTransactions(1, { pageSize: 100, order: Order.ASC }).subscribe(transacions => {
+    blockHttp.getBlockTransactions(1, { pageSize: 100, order: Order.ASC }).subscribe(transacions => {
         transacions.forEach(tx => {
             console.log(tx);
         });
@@ -29,7 +30,7 @@ const getTransactionsFromAblock = () => {
 }
 
 const getCurrentHeightOfTheChain = () => {
-    blockachainHttp.getBlockchainHeight().subscribe(height => {
+    chainHttp.getBlockchainHeight().subscribe(height => {
         console.log(height.compact());
     }, error => {
         console.error(error);
@@ -39,7 +40,7 @@ const getCurrentHeightOfTheChain = () => {
 }
 
 const getCurrentScoreOfTheChain = () => {
-    blockachainHttp.getBlockchainScore().subscribe(score => {
+    chainHttp.getBlockchainScore().subscribe(score => {
         console.log(score);
     }, error => {
         console.error(error);
@@ -49,7 +50,7 @@ const getCurrentScoreOfTheChain = () => {
 }
 
 const getTheStorageInformation = () => {
-    blockachainHttp.getDiagnosticStorage().subscribe(blockchainStorageInfo => {
+    diagnosticHttp.getDiagnosticStorage().subscribe(blockchainStorageInfo => {
         console.log(blockchainStorageInfo);
     }, error => {
         console.error(error);
@@ -59,7 +60,7 @@ const getTheStorageInformation = () => {
 }
 
 const getAnArrayOfBlockInfo = () => {
-    blockachainHttp.getBlocksByHeightWithLimit(1, 20).subscribe(blockInfos => {
+    blockHttp.getBlocksByHeightWithLimit(1, 20).subscribe(blockInfos => {
         blockInfos.forEach(blockInfo => {
             console.log(blockInfo);
         });
@@ -71,12 +72,10 @@ const getAnArrayOfBlockInfo = () => {
     });
 }
 
-export {
-    getBlockInfoForGivenBlockHeight,
-    getTransactionsFromAblock,
-    getCurrentHeightOfTheChain,
-    getCurrentScoreOfTheChain,
-    getTheStorageInformation,
-    getAnArrayOfBlockInfo
-}
+getBlockInfoForGivenBlockHeight();
+getTransactionsFromAblock();
+getCurrentHeightOfTheChain();
+getCurrentScoreOfTheChain();
+getTheStorageInformation();
+getAnArrayOfBlockInfo();
 ```

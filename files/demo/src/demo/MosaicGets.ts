@@ -1,9 +1,6 @@
-import { MosaicHttp, NetworkType, MosaicId } from "tsjs-xpx-chain-sdk";
+import { MosaicHttp, MosaicId } from "tsjs-xpx-chain-sdk";
 
-const API_URL = 'http://bcstage1.xpxsirius.io:3000';
-const NETWORK_TYPE = NetworkType.PRIVATE_TEST;
-//const API_URL = 'http://localhost:3000';
-//const NETWORK_TYPE = NetworkType.MIJIN_TEST;
+const API_URL = 'http://localhost:3000';
 
 const mosaicHttp = new MosaicHttp(API_URL);
 
@@ -51,7 +48,7 @@ const getMosaicNames = () => {
         519256100,
         642862634
     ]);
-    mosaicHttp.getMosaicNames([mosaicId1, mosaicId2]).subscribe(mosaicNames => {
+    mosaicHttp.getMosaicsNames([mosaicId1, mosaicId2]).subscribe(mosaicNames => {
         console.log(mosaicNames);
     }, error => {
         console.error(error);
@@ -60,8 +57,6 @@ const getMosaicNames = () => {
     })
 }
 
-export {
-    getMosaicInformation,
-    getMosaicsInformationForSetOfMosaics,
-    getMosaicNames
-}
+getMosaicInformation();
+getMosaicsInformationForSetOfMosaics();
+getMosaicNames();

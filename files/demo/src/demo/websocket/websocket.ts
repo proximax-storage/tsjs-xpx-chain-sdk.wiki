@@ -1,3 +1,5 @@
+```typescript
+```typescript
 import { Listener, Address } from "tsjs-xpx-chain-sdk";
 
 const listener = new Listener('http://localhost:3000');
@@ -108,3 +110,4 @@ export {
     subscribePartialRemoved,
     subscribeCosignatureAdded
 }
+``````

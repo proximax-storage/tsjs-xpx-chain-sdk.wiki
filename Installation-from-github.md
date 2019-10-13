@@ -28,33 +28,12 @@ If the packages are not yet available from npm, or if you want to make some chan
 
 # Dependencies
 
-## Install java-xpx-chain-sdk
-`$ mkdir ~/proximax && cd ~/proximax`
-
-`$ git clone git@github.com:proximax-storage/js-xpx-chain-library.git`
-
-`$ cd js-xpx-chain-library`
-
-`$ npm install`
-
-`$ npm run build`
-
 ## Install tsjs-xpx-chain-sdk
 `$ cd ~/proximax`
 
 `$ git clone git@github.com:proximax-storage/tsjs-xpx-chain-sdk.git`
 
 `$ cd tsjs-xpx-chain-sdk`
-
-now you have to edit package.json and replace line
-
-`    "js-xpx-chain-library": "^0.3.0",`
-
-with
-
-`    "js-xpx-chain-library": "file:../js-xpx-chain-library",`
-
-then
 
 `$ npm install`
 

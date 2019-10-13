@@ -1,0 +1,28 @@
+#!/usr/bin/python3
+
+files = [
+    ["files/demo/src/demo/BasicFunctions.ts",  "Examples:-Basic-Funtions.md"],
+    ["files/demo/src/demo/AccountGets.ts",     "Examples:-Get-Account-info.md"],
+    ["files/demo/src/demo/BlockchainGets.ts",  "Examples:-Get-BlockChain-info.md"],
+    ["files/demo/src/demo/MosaicGets.ts",      "Examples:-Get-Mosaic-info.md"],
+    ["files/demo/src/demo/NamespaceGets.ts",   "Examples:-Get-Namespace-info.md"],
+    ["files/demo/src/demo/NetworkInfoGets.ts", "Examples:-Get-Network-info.md"],
+    ["files/demo/src/demo/TransactionGets.ts", "Examples:-Get-Transactions-info.md"],
+
+    ["files/demo/src/demo/transactions/ModifyMultisigAccountTransactionExample.ts", "Modify-multisig-account-transaction.md"],
+    ["files/demo/src/demo/transactions/MosaicDefinitionTransactionExample.ts",      "Mosaic-definition-transaction.md"],
+    ["files/demo/src/demo/transactions/MosaicSupplyChangeTransactionExample.ts",    "Mosaic-supply-change-transaction.md"],
+    ["files/demo/src/demo/transactions/RegisterNamespaceTransactionExample.ts",     "Register-namespace-transaction.md"],
+    ["files/demo/src/demo/transactions/TransferTransactionExample.ts",              "Transfer-Transaction.md"],
+
+    ["Websocket.md", "files/demo/src/demo/websocket/websocket.ts"]
+]
+
+for (source, destination) in files:
+    s = open(source, "r")
+    d = open(destination, "w")
+    d.write("```typescript\n")
+    d.write(s.read())
+    d.write("```\n")
+    d.close()
+    s.close()

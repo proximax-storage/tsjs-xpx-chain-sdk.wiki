@@ -25,7 +25,7 @@
   },
   "license": "Apache 2.0",
   "dependencies": {
-    "tsjs-xpx-chain-sdk": "^0.1.0"
+    "tsjs-xpx-chain-sdk": "^0.6.1"
   },
   "devDependencies": {
     "@types/node": "^10.0.0",

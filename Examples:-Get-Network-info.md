@@ -1,8 +1,7 @@
 ```typescript
-import { NetworkHttp, NetworkType } from "tsjs-xpx-chain-sdk";
+import { NetworkHttp } from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
-const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
 const networkHttp = new NetworkHttp(API_URL);
 
@@ -16,7 +15,5 @@ const getNetworkType = () => {
     });
 };
 
-export {
-    getNetworkType
-}
+getNetworkType();
 ```

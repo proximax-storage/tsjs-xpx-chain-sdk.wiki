@@ -1,25 +1,7 @@
-import { TransferTransaction, Deadline, Account, NetworkType, TransactionHttp, Listener, PlainMessage, PublicAccount, SignedTransaction, EmptyMessage } from 'tsjs-xpx-chain-sdk';
+import { TransferTransaction, Deadline, Account, NetworkType, PlainMessage } from 'tsjs-xpx-chain-sdk';
+import { Network } from '../utils';
 
-const transactionHttp = new TransactionHttp('http://localhost:3000');
-const listener = new Listener('http://localhost:3000');
-
-const announceAndWaitForConfirmation = (signedTx: SignedTransaction) => {
-    listener.open().then(() => {
-        const subscription = listener.confirmed(PublicAccount.createFromPublicKey(signedTx.signer, NetworkType.MIJIN_TEST).address).subscribe(confirmed => {
-            if (confirmed && confirmed.transactionInfo && confirmed.transactionInfo.hash === signedTx.hash) {
-                console.log('confirmed: ' + JSON.stringify(confirmed));
-                subscription.unsubscribe();
-                listener.close();
-            }
-        }, error => {
-            console.error(error);
-        }, () => {
-            console.log('done.');
-        });
-
-        transactionHttp.announce(signedTx);
-    });
-}
+const network = new Network('http://localhost:3000');
 
 const sender = Account.createFromPrivateKey(
     '28FCECEA252231D2C86E1BCF7DD541552BDBBEFBB09324758B3AC199B4AA7B78',
@@ -37,12 +19,10 @@ const tx = TransferTransaction.create(
     NetworkType.MIJIN_TEST
 );
 
-const signedTx = sender.sign(tx);
-
-const transferTransactionExample = () => {
-    announceAndWaitForConfirmation(signedTx);
-}
-
-export {
-    transferTransactionExample
-}
+network.networkProperties.then(networkProperties => {
+    const signedTx = sender.sign(tx, networkProperties.generationHash);
+    network.announceAndWaitForConfirmation(signedTx).then(tx => {
+        console.log('Confirmed:');
+        console.log(tx);
+    });
+});

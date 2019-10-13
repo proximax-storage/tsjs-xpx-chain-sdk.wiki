@@ -1,8 +1,7 @@
 ```typescript
-import { NamespaceHttp, NetworkType, NamespaceId, Address, NamespaceInfo } from "tsjs-xpx-chain-sdk";
+import { NamespaceHttp, NamespaceId, Address } from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
-const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
 const namespaceHttp = new NamespaceHttp(API_URL);
 const getNamespaceInformation = () => {
@@ -20,7 +19,7 @@ const getNamespaceInformation = () => {
 }
 
 const getNamespacesAnAccountOwns = () => {
-    const address = Address.createFromRawAddress('VARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJGOH3FCE');
+    const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
     namespaceHttp.getNamespacesFromAccount(address).subscribe(namespaceInfos => {
         console.log(namespaceInfos);
     }, error => {
@@ -31,7 +30,7 @@ const getNamespacesAnAccountOwns = () => {
 }
 
 const getNamespacesMultipleAccountsOwn = () => {
-    const address = Address.createFromRawAddress('VARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJGOH3FCE');
+    const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
     namespaceHttp.getNamespacesFromAccounts([address]).subscribe(namespaceInfos => {
         console.log(namespaceInfos);
     }, error => {
@@ -42,7 +41,7 @@ const getNamespacesMultipleAccountsOwn = () => {
 }
 
 const getReadableNamesForSetOfNamespaces = () => {
-    const address = Address.createFromRawAddress('VARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJGOH3FCE');
+    const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
     namespaceHttp.getNamespacesFromAccount(address).subscribe(namespaceInfos => {
         namespaceHttp.getNamespacesName(namespaceInfos.map(namespaceInfo => namespaceInfo.id))
         .subscribe(namespaceNames => {
@@ -55,14 +54,12 @@ const getReadableNamesForSetOfNamespaces = () => {
     }, error => {
         console.error(error);
     }, () => {
-        console.log('done.');
+        // console.log('done.');
     })
 }
 
-export {
-    getNamespaceInformation,
-    getNamespacesAnAccountOwns,
-    getNamespacesMultipleAccountsOwn,
-    getReadableNamesForSetOfNamespaces
-}
+getNamespaceInformation();
+getNamespacesAnAccountOwns();
+getNamespacesMultipleAccountsOwn();
+getReadableNamesForSetOfNamespaces();
 ```

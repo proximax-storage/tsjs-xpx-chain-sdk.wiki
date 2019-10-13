@@ -1,7 +1,6 @@
 import {Account, NetworkType, Address} from 'tsjs-xpx-chain-sdk';
-import { } from 'js-xpx-chain-library';
 
-const NETWORK_TYPE = NetworkType.TEST_NET;
+const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
 const generateNewAccount = () => {
     const newAccount = Account.generateNewAccount(NETWORK_TYPE);
@@ -28,8 +27,6 @@ const generateAddressFromPrivateKey = () => {
     console.log(accountFromPrivateKey.address);
 }
 
-export {
-    generateNewAccount,
-    generateAddressFromPublicKey,
-    generateAddressFromPrivateKey,
-}
+generateNewAccount();
+generateAddressFromPublicKey();
+generateAddressFromPrivateKey();
