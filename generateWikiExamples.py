@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 files = [
+    ["files/demo/src/demo/utils/Config.ts",    "Examples:-Helper-Classes.md"],
     ["files/demo/src/demo/BasicFunctions.ts",  "Examples:-Basic-Funtions.md"],
     ["files/demo/src/demo/AccountGets.ts",     "Examples:-Get-Account-info.md"],
     ["files/demo/src/demo/BlockchainGets.ts",  "Examples:-Get-BlockChain-info.md"],
