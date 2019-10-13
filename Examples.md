@@ -1,3 +1,15 @@
+### NOTES:
+There is a typescript project directly in this wiki repository with all the example sources - you can check it out and inspect:
+ - ```git clone https://github.com/proximax-storage/tsjs-xpx-chain-sdk.wiki```
+   - see folder ```files/demo/src/demo```
+
+###  [Helper code.](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Helper-Classes)
+(those are referenced from other examples through ```Network``` class)
+ - Get **generationHash** from block 1 (class ```NetworkProperties```)
+   - you need it as a mandatory parameter for every transaction signing
+ - Wait for a transaction to be confirmed (method ```announceAndWaitForConfirmation```)
+ - Put all the http api endpoint classes into a single wrapper (class ```ApiEndpoint```)
+
 ###  [Basic functions.](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Basic-Funtions)
  - Generates new Keypair.
  - Generates a Keypair from a private key.
