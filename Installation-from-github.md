@@ -1,4 +1,4 @@
-If the packages are not yet available from npm, or if you want to make some changes either in the library or the sdk, you can try to checkout both library and sdk from github, build them locally and develop against that.
+If the packages are not yet available from npm, or if you want to make some changes in the sdk, you can try to checkout the sdk from github, build it locally and develop against that.
 
 # Prerequisities:
 * git
@@ -60,3 +60,10 @@ console.log(account);
 And try to run it
 
 `$ node index.js`
+
+## Note
+If you do some changes in the sdk locally, don't forget to run
+```
+$ npm run build
+```
+inside the sdk, then restart your project.
