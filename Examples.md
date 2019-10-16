@@ -68,14 +68,20 @@ There is a typescript project directly in this wiki repository with all the exam
  - Create a mosaic supply change transaction
 ### [Modify multisig account transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Modify-multisig-account-transaction)
  - Create a modify multisig account transaction
-### [Aggregate complete transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Aggregate-complete-transaction)
- - Create a aggregate complete transaction
-### [Aggregate bonded transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Aggregate-bonded-transactions)
- - Create a aggregate bonded transaction
-### [Aggregate Cosignature transaction]()
- - Create a cosignature transaction
-### [Lock funds transaction]()
- - Create a lock funds transaction
+
+### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Aggregate-complex-example) of
+ - ### Aggregate complete transaction
+ - ### Aggregate bonded transaction
+ - ### Aggregate cosignature transaction
+ - ### Lock funds transaction
+ - Scenario:
+   - Seed account sends funds to both Alice and Bob in single **aggregate complete** transaction
+   - Alice **prepares** and signs **aggregate bonded** transaction containing two inner transactions - one alice-to-bob and one bob-to-alice
+   - Alice prepares and announces **lock funds** transactions for the above prepared aggregate bonded transaction
+   - Alice **announces** the above prepared **aggregate bonded** transaction
+   - Bob cosigns the aggregate bonded transaction from Alice and announces **aggregate cosignature** transaction
+   - finally, the aggregate bonded transaction gets confirmed
+
 ### [Secret lock transaction]()
  - Create a secret lock transaction
 ### [Secret proof transaction]()
