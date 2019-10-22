@@ -85,10 +85,14 @@ There is a typescript project directly in this wiki repository with all the exam
 ### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Secret-complex-example) of
  - ### Secret lock transaction
  - ### Secret proof transaction
- - Scenario:
-   - precondition: Alice and Bob have a **shared secret**
-   - Alice announces **secret lock** transaction using a **hash of the shared secret** (only hash of the secret is visible to the network)
-   - Bob announces **secret proof** transaction using the same **shared secret** (secret is revealed, Bob proves he knows the same secret as Alice)
+ - Scenario - atomic cross-chain swap:
+   - preconditions:
+     - Alice and Bob have accounts in two different networks
+     - Alice and Bob agreed on exchanging one mosaic from first network for another mosaic from second network
+   - Alice announces **secret lock** transaction in **network A** using a **secret** (hash of the random **proof**), which **locks** the funds for someone else with the **proof** for claiming it later
+   - Bob announces **secret lock** transaction in **network B** using the same **secret** as Alice, which **locks** the funds for someone else with the **proof** for claiming it later
+   - Alice claims the funds **locked** with Bob in **network B** using the **proof**, announcing the **proof** publicly
+   - Bob claims the funds **locked** with Alice in **network A** using the **proof**
 
 ### [Websocket](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Websocket)
  - Subscribe a block channel
