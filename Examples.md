@@ -86,6 +86,7 @@ There is a typescript project directly in this wiki repository with all the exam
  - ### Secret lock transaction
  - ### Secret proof transaction
  - Scenario - atomic cross-chain swap:
+   - note: if **secret lock** is announced, it can be finalized only with the **proof**; this mechanism is utilized twice in atomic cross-chain swap
    - preconditions:
      - Alice and Bob have accounts in two different networks
      - Alice and Bob agreed on exchanging one mosaic from first network for another mosaic from second network
