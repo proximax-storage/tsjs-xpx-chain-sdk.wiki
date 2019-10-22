@@ -90,10 +90,10 @@ There is a typescript project directly in this wiki repository with all the exam
    - preconditions:
      - Alice and Bob have accounts in two different networks
      - Alice and Bob agreed on exchanging one mosaic from first network for another mosaic from second network
-   - Alice announces **secret lock** transaction in **network A** using a **secret** (hash of the random **proof**), which **locks** the funds for someone else with the **proof** for claiming it later
-   - Bob announces **secret lock** transaction in **network B** using the same **secret** as Alice, which **locks** the funds for someone else with the **proof** for claiming it later
-   - Alice claims the funds **locked** with Bob in **network B** using the **proof**, announcing the **proof** publicly
-   - Bob claims the funds **locked** with Alice in **network A** using the **proof**
+   - Alice announces **secret lock** transaction in **network A** using a **secret** (hash of the random **proof**), which **locks** the funds for Bob for claiming it later using the **proof** 
+   - Bob announces **secret lock** transaction in **network B** using the same **secret** as Alice, which **locks** the funds for Alice for claiming it later using the **proof**
+   - Alice claims the funds **locked** by Bob in **network B** using the **proof**, announcing the **proof** publicly, so Bob can use it now, too
+   - Bob claims the funds **locked** by Alice in **network A** using the **proof**
 
 ### [Websocket](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Websocket)
  - Subscribe a block channel
