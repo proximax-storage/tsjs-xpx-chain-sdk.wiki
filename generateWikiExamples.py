@@ -17,6 +17,7 @@ files = [
     ["files/demo/src/demo/transactions/TransferTransactionExample.ts",              "Transfer-Transaction.md"],
 
     ["files/demo/src/demo/transactions/AggregateBondedTransactionExample.ts", "Aggregate-complex-example.md"],
+    ["files/demo/src/demo/transactions/SecretLockSecretHashExample.ts", "Secret-complex-example.md"],
 
     ["Websocket.md", "files/demo/src/demo/websocket/websocket.ts"]
 ]
