@@ -82,10 +82,14 @@ There is a typescript project directly in this wiki repository with all the exam
    - Bob cosigns the aggregate bonded transaction from Alice and announces **aggregate cosignature** transaction
    - finally, the aggregate bonded transaction gets confirmed
 
-### [Secret lock transaction]()
- - Create a secret lock transaction
-### [Secret proof transaction]()
- - Create a secret proof transaction
+### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Secret-complex-example) of
+ - ### Secret lock transaction
+ - ### Secret proof transaction
+ - Scenario:
+   - precondition: Alice and Bob have a **shared secret**
+   - Alice announces **secret lock** transaction using a **hash of the shared secret** (only hash of the secret is visible to the network)
+   - Bob announces **secret proof** transaction using the same **shared secret** (secret is revealed, Bob proves he knows the same secret as Alice)
+
 ### [Websocket](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Websocket)
  - Subscribe a block channel
  - Subscribe a confirmedAdded channel
