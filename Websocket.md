@@ -109,4 +109,5 @@ export {
     subscribePartialRemoved,
     subscribeCosignatureAdded
 }
+
 ```

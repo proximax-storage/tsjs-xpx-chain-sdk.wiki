@@ -15,11 +15,12 @@ files = [
     ["files/demo/src/demo/transactions/MosaicSupplyChangeTransactionExample.ts",    "Mosaic-supply-change-transaction.md"],
     ["files/demo/src/demo/transactions/RegisterNamespaceTransactionExample.ts",     "Register-namespace-transaction.md"],
     ["files/demo/src/demo/transactions/TransferTransactionExample.ts",              "Transfer-Transaction.md"],
+    ["files/demo/src/demo/transactions/ExchangeTransactionExample.ts", "Exchange-transactions-example.md"],
 
     ["files/demo/src/demo/transactions/AggregateBondedTransactionExample.ts", "Aggregate-complex-example.md"],
     ["files/demo/src/demo/transactions/SecretLockSecretHashExample.ts", "Secret-complex-example.md"],
 
-    ["Websocket.md", "files/demo/src/demo/websocket/websocket.ts"]
+    ["files/demo/src/demo/websocket/websocket.ts", "Websocket.md"]
 ]
 
 for (source, destination) in files:
