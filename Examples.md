@@ -68,6 +68,10 @@ There is a typescript project directly in this wiki repository with all the exam
  - Create a mosaic supply change transaction
 ### [Modify multisig account transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Modify-multisig-account-transaction)
  - Create a modify multisig account transaction
+### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Exchange-transactions-example) of
+ - ### AddExchangeOffer transaction
+ - ### ExchangeOffer transaction
+ - ### RemoveExchangeOffer transaction
 
 ### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Aggregate-complex-example) of
  - ### Aggregate complete transaction
