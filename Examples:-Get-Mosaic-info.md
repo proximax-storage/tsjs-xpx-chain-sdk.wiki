@@ -58,7 +58,37 @@ const getMosaicNames = () => {
     })
 }
 
+const getMosaicLevy = () => {
+    const mosaicId1 = new MosaicId([
+        481110499,
+        231112638
+    ]);
+    mosaicHttp.getMosaicLevy(mosaicId1).subscribe(mosaicLevy => {
+        console.log(mosaicLevy);
+    }, error => {
+        console.error(error); // will return 404 if no levy found
+    }, () => {
+        console.log('done.');
+    })
+}
+
+const getMosaicRichlist = () => {
+    const mosaicId1 = new MosaicId([
+        481110499,
+        231112638
+    ]);
+    mosaicHttp.getMosaicRichlist(mosaicId1).subscribe(richlistEntries => {
+        console.log(richlistEntries);
+    }, error => {
+        console.error(error);
+    }, () => {
+        console.log('done.');
+    })
+}
+
 getMosaicInformation();
 getMosaicsInformationForSetOfMosaics();
 getMosaicNames();
+getMosaicLevy();
+getMosaicRichlist();
 ```

@@ -1,5 +1,5 @@
 ```typescript
-import { TransactionHttp } from "tsjs-xpx-chain-sdk";
+import { TransactionHttp, TransactionGroupType, TransactionQueryParams } from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
 
@@ -70,8 +70,51 @@ const getTransactionStatusesOfSetOfTxHashes = () => {
     });
 }
 
+const searchTransactions = (groupType) => {
+    transactionHttp.searchTransactions(groupType).subscribe(transactionsSearchResult => {
+        console.log(transactionsSearchResult.data); // transactions list
+        console.log(transactionsSearchResult.pagination); // pagination info
+    }, error => {
+        console.error(error);
+    }, () => {
+        console.log('done.');
+    });
+}
+
+const searchTransactionsWithQueryParams = (groupType) => {
+
+    // you can see the full structure of the transactionQueryParams, all are optional
+    /*
+        pageSize?: number;
+        pageNumber?: number;
+        type?: TransactionType[] | number[];
+        embedded?: boolean;
+        order?: Order;
+        sortField?: TransactionSortingField;
+        toHeight?: number;
+        fromHeight?: number;
+        height?: number;
+        signerPublicKey?: string;
+        recipientAddress?: string;
+        address?: string;
+    */
+    let txnQueryParams = new TransactionQueryParams();
+    txnQueryParams.embedded = true; // set embedded to true, it will return the embedded txn in the aggregate txn
+
+    transactionHttp.searchTransactions(groupType, txnQueryParams).subscribe(transactionsSearchResult => {
+        console.log(transactionsSearchResult.data); // transactions list
+        console.log(transactionsSearchResult.pagination); // pagination info
+    }, error => {
+        console.error(error);
+    }, () => {
+        console.log('done.');
+    });
+}
+
 getTransactionInformationOfTxIdOrHash();
 getTransactionInformationOfSetOfTxIdsOrHashes();
 getTransactionStatusOfTxHash();
 getTransactionStatusesOfSetOfTxHashes();
+searchTransactions(TransactionGroupType.CONFIRMED);
+searchTransactionsWithQueryParams(TransactionGroupType.PARTIAL);
 ```
