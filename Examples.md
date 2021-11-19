@@ -34,18 +34,26 @@ There is a typescript project directly in this wiki repository with all the exam
  - Get transaction information for a given set of transactionId or transactionHash.
  - Get transaction status of transactionId or transactionHash.
  - Get an array of transaction statuses for a given set of transactionId or transactionHash.
+ - Search transactions given transaction group type and transaction query params
 
 ### [Mosaic gets](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Get-Mosaic-info)
  - Get mosaic information.
  - Get information for a set of mosaics.
  - Get readable names for a set of mosaics.
  - Get an array of MosaicInfo from mosaics created under provided namespace.
+ - Get mosaic rich list
+ - Get mosaic levy 
 
 ### [Namespace gets](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Get-Namespace-info)
  - Get namespace information.
  - Get namespaces an account owns.
  - Get readable names for a set of namespaces.
  - Get an array of NamespaceInfo for a given set of addresses.
+
+### [Metadata gets](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Get-Metadatas-info)
+ - Get metadata information given compositeHash.
+ - Get metadatas information given compositeHashes.
+ - Search metadata information given metadata query params.
 
 ### [BlockChain gets](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Get-BlockChain-info)
  - Get BlockInfo for a given block height.
@@ -54,8 +62,10 @@ There is a typescript project directly in this wiki repository with all the exam
  - Get the current score of the chain.
  - Get the storage information.
  - Get an array of BlockInfo for a given block height and limit.
+
 ### [Network gets](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Get-Network-info)
  - Get the current network type of the chain.
+
 ## Announces a transaction
 ### [Transfer Transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Transfer-Transaction)
  - Create a transfer transaction
@@ -66,6 +76,16 @@ There is a typescript project directly in this wiki repository with all the exam
  - Create a mosaic definition transaction
 ### [Mosaic supply change transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Mosaic-supply-change-transaction)
  - Create a mosaic supply change transaction
+
+### [Mosaic Levy transactions](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Mosaic-Levy-Transaction)
+ - Update mosaic levy
+ - Remove mosaic levy
+
+### [Metadata transactions](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Metadata-Transactions)
+ - Update account metadata
+ - Update mosaic metadata
+ - Update namespace metadata
+
 ### [Modify multisig account transaction](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Modify-multisig-account-transaction)
  - Create a modify multisig account transaction
 ### [Complex example](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Exchange-transactions-example) of
