@@ -1,13 +1,15 @@
 Let say, as example, Alice and Bob wanted to exchange 2 asset between them. Without using on-chain cosign, they can do a off-chain cosign.
 
 ```typescript
-import { NetworkType, Mosaic, PlainMessage, Deadline, TransferTransaction, 
+import { NetworkType, Mosaic, PlainMessage, Deadline, TransferTransaction, SignedTransaction,
     Account, PublicAccount, TransactionHttp, NamespaceId, UInt64, AggregateTransaction, TransactionMapping, 
     CosignatureTransaction, CosignatureSignedTransaction, AggregateTransactionService } from "tsjs-xpx-chain-sdk";
 
 let networkType = NetworkType.TEST_NET;
 const generationHash = "<please get it from 1st block>";
 let apiUrl = "https://bctestnet1.brimstone.xpxsirius.io";
+
+let transactionHttp = new TransactionHttp(apiUrl);
 
 // Alice as initiator
 
@@ -61,10 +63,17 @@ let transaction = TransactionMapping.createFromPayload(payloadToCosign); // migh
 
 // if everything ok, cosign it
 let bobAccount = Account.createFromPrivateKey("<bobPrivateKey>", networkType);
-let cosignedSignature = CosignatureTransaction.signTransactionPayload(payloadToCosign);
+let cosignedSignature = CosignatureTransaction.signTransactionPayload(bobAccount, payloadToCosign, generationHash);
 
 cosignedSignature.signature // pass it back to Alice
 cosignedSignature.signer // pass it back to Alice, optional
+
+// alternatively, can announce the transaction by Bob if all cosigners cosigned
+let recreatedSignedTransaction = SignedTransaction.createFromPayload(payloadToCosign, generationHash);
+let fullySignedAggregateTxn = AggregateTransactionService.addCosignatures(recreatedSignedTransaction, [cosignedSignature]);
+
+transactionHttp.announce(fullySignedAggregateTxn);
+// done, no need to pass back to Alice
 
 //---------------------------------------------------------
 // Back to Alice
@@ -78,7 +87,6 @@ let recreatedUnsignedTransaction = TransactionMapping.createFromPayload(payloadT
 let fullySignedAggregateTxn = recreatedUnsignedTransaction.signTransactionGivenSignatures(aliceAccount, [cosignedSignedTransaction], generationHash);
 
 // finally announce it 
-let transactionHttp = new TransactionHttp(apiUrl);
 transactionHttp.announce(fullySignedAggregateTxn);
 
 // the rest is checking the transaction status
