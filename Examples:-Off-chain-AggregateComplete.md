@@ -68,7 +68,7 @@ let cosignedSignature = CosignatureTransaction.signTransactionPayload(bobAccount
 cosignedSignature.signature // pass it back to Alice
 cosignedSignature.signer // pass it back to Alice, optional
 
-// alternatively, can announce the transaction by Bob if all cosigners cosigned
+// alternatively, can announce the transaction by Bob directly after gathered all cosigners signature
 let recreatedSignedTransaction = SignedTransaction.createFromPayload(payloadToCosign, generationHash);
 let fullySignedAggregateTxn = AggregateTransactionService.addCosignatures(recreatedSignedTransaction, [cosignedSignature]);
 
