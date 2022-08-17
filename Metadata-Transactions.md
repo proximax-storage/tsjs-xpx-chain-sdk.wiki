@@ -1,5 +1,5 @@
 ```typescript
-import { MetadataHttp, MetadataQueryParams, MetadataType, MosaicId, NamespaceId, PublicAccount, 
+import { MetadataHttp, TransactionHttp, MetadataQueryParams, MetadataType, MosaicId, NamespaceId, PublicAccount, 
     AccountMetadataTransaction, MosaicMetadataTransaction, NamespaceMetadataTransaction, Listener, 
     Deadline, NetworkType, KeyGenerator, AggregateTransaction, Account, HashLockTransaction,
     NetworkCurrencyMosaic, UInt64 } from "tsjs-xpx-chain-sdk";
@@ -9,6 +9,7 @@ const networkType = NetworkType.TEST_NET;
 const generationHash = "56D112C98F7A7E34D1AEDC4BD01BC06CA2276DD546A93E36690B785E82439CA9"; // from block 1
 
 const metadataHttp = new MetadataHttp(API_URL);
+const transactionHttp = new TransactionHttp(API_URL);
 let listener = new Listener(API_URL);
 
 const signerAccount = Account.createFromPrivateKey(
