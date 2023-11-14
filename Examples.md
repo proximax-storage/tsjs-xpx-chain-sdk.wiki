@@ -10,7 +10,7 @@ There is a typescript project directly in this wiki repository with all the exam
  - Wait for a transaction to be confirmed (method ```announceAndWaitForConfirmation```)
  - Put all the http api endpoint classes into a single wrapper (class ```ApiEndpoint```)
 
-###  [Basic functions.](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Basic-Funtions)
+###  [Basic functions.](https://github.com/proximax-storage/tsjs-xpx-chain-sdk/wiki/Examples%3A-Basic-Functions)
  - Generates new Keypair.
  - Generates a Keypair from a private key.
  - Generate Account struct.
