@@ -1,12 +1,14 @@
 ```typescript
-import { Deadline, Account, NetworkType, RegisterNamespaceTransaction, UInt64, SignedTransaction, PublicAccount } from 'tsjs-xpx-chain-sdk';
+import { Deadline, Account, NetworkType, RegisterNamespaceTransaction, UInt64, 
+    SignedTransaction, PublicAccount 
+} from 'tsjs-xpx-chain-sdk';
 import { Network } from '../utils';
 
 const network = new Network('http://localhost:3000');
 
 const sender = Account.createFromPrivateKey(
     '28FCECEA252231D2C86E1BCF7DD541552BDBBEFBB09324758B3AC199B4AA7B78',
-    NetworkType.MIJIN_TEST);
+    NetworkType.MIJIN_TEST, 1);
 
 const registerNamespaceTx = RegisterNamespaceTransaction.createRootNamespace(
     Deadline.create(),
@@ -16,7 +18,7 @@ const registerNamespaceTx = RegisterNamespaceTransaction.createRootNamespace(
 );
 
 network.networkProperties.then(networkProperties => {
-    const signedRegisterRootNamespace = sender.sign(registerNamespaceTx, networkProperties.generationHash);
+    const signedRegisterRootNamespace = sender.preV2Sign(registerNamespaceTx, networkProperties.generationHash);
 
     // register root namespace
     network.announceAndWaitForConfirmation(signedRegisterRootNamespace).then(tx => {
@@ -30,7 +32,7 @@ network.networkProperties.then(networkProperties => {
             NetworkType.MIJIN_TEST
         )
 
-        const signedRegisterSubnamespaceTransaction = sender.sign(registerSubNamespaceTx, networkProperties.generationHash);
+        const signedRegisterSubnamespaceTransaction = sender.preV2Sign(registerSubNamespaceTx, networkProperties.generationHash);
 
         // register sub-namespace
         network.announceAndWaitForConfirmation(signedRegisterSubnamespaceTransaction).then(tx => {

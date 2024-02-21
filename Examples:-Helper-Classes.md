@@ -1,18 +1,17 @@
 ```typescript
-import { NetworkType, BlockInfo, Order, Transaction, SignedTransaction, PublicAccount, BlockHttp, NetworkHttp, Listener, TransactionHttp, NamespaceHttp } from "tsjs-xpx-chain-sdk";
+import { NetworkType, BlockInfo, Transaction, SignedTransaction, PublicAccount, BlockHttp, NetworkHttp, Listener, TransactionHttp, NamespaceHttp } from "tsjs-xpx-chain-sdk";
+import { firstValueFrom } from "rxjs"
 
 export class NetworkProperties {
     public generationHash: string;
     public networkType: NetworkType;
     public nemesisBlockInfo: BlockInfo;
-    public nemesisBlockTransactions: Transaction[];
 
-    constructor(nemesisBlockInfo: BlockInfo, nemesisBlockTransactions: Transaction[]) {
+    constructor(nemesisBlockInfo: BlockInfo) {
         this.generationHash = nemesisBlockInfo.generationHash;
         this.networkType = nemesisBlockInfo.networkType;
         // store also the whole network info, if we need more information later on
         this.nemesisBlockInfo = nemesisBlockInfo;
-        this.nemesisBlockTransactions = nemesisBlockTransactions;
     }
 }
 
@@ -74,17 +73,11 @@ export class Network {
 
     public get networkProperties() {
         if (! this._networkProperties) {
-            this._networkProperties = this.api.block.getBlockByHeight(1).toPromise().then(nemesisBlockInfo => {
-                return this.api.block.getBlockTransactions(1, {
-                    pageSize: 1000,
-                    order: Order.ASC
-                }).toPromise().then(nemesisBlockTransactions => {
-                    return new NetworkProperties(
-                        nemesisBlockInfo,
-                        nemesisBlockTransactions
-                    );
+
+            this._networkProperties = firstValueFrom(this.api.block.getBlockByHeight(1))
+                .then(nemesisBlockInfo => {
+                    return new NetworkProperties(nemesisBlockInfo);
                 });
-            })
         };
         return this._networkProperties;
     }
@@ -127,26 +120,34 @@ export class Network {
                 });
 
                 if (isAggregateBonded) {
-                    this.api.transaction.announceAggregateBonded(signedTx).subscribe(txAnnounceResponse => {
+                    this.api.transaction.announceAggregateBonded(signedTx).subscribe({
+                        next(txAnnounceResponse){
                         // console.log('announced');
-                    }, error => { // error
-                        // console.error('announce error');
-                        sub.unsubscribe();
-                        status.unsubscribe();
-                        reject(error);
-                    }, () => { // complete
+                        }, 
+                        error(error){ // error
+                            // console.error('announce error');
+                            sub.unsubscribe();
+                            status.unsubscribe();
+                            reject(error);
+                        }, 
+                        complete(){ // complete
                         // console.log('announce finished');
+                        }
                     });
                 } else {
-                    this.api.transaction.announce(signedTx).subscribe(txAnnounceResponse => {
-                        // console.log('announced');
-                    }, error => { // error
-                        // console.error('announce error');
-                        sub.unsubscribe();
-                        status.unsubscribe();
-                        reject(error);
-                    }, () => { // complete
-                        // console.log('announce finished');
+                    this.api.transaction.announce(signedTx).subscribe({
+                        next(txAnnounceResponse) {
+                            console.log('announced'); 
+                        }, 
+                        error(error){ // error
+                            // console.error('announce error');
+                            sub.unsubscribe();
+                            status.unsubscribe();
+                            reject(error);
+                        }, 
+                        complete(){ // complete
+                            // console.log('announce finished');
+                        }
                     });
                 }
             }).catch(reason => {

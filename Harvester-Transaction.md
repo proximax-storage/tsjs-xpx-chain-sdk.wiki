@@ -10,7 +10,7 @@ const transactionHttp = new TransactionHttp(API_URL);
 
 const signerAccount = Account.createFromPrivateKey(
     '<your_privateKey>',
-    networkType);
+    networkType, 1);
 
 const harvesterPublicAccount = PublicAccount.createFromPublicKey('<harvesterPublicKey>', networkType);
 
@@ -21,7 +21,7 @@ let addHarvesterTransaction = HarvesterTransaction.createAdd(
     networkType
 )
 
-let signedAddHarvesterTransaction = signerAccount.sign(addHarvesterTransaction, generationHash);
+let signedAddHarvesterTransaction = signerAccount.preV2Sign(addHarvesterTransaction, generationHash);
 
 console.log("AddHarvesterTxn Hash: ", signedAddHarvesterTransaction.hash);
 
@@ -35,7 +35,7 @@ let removeHarvesterTransaction = HarvesterTransaction.createRemove(
     networkType
 )
 
-let signedRemoveHarvesterTransaction = signerAccount.sign(removeHarvesterTransaction, generationHash);
+let signedRemoveHarvesterTransaction = signerAccount.preV2Sign(removeHarvesterTransaction, generationHash);
 
 console.log("RemoveHarvesterTxn Hash: ", signedRemoveHarvesterTransaction.hash);
 

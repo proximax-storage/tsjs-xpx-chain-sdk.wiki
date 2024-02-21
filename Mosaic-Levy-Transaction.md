@@ -1,6 +1,7 @@
 ```typescript
-import { Deadline, NetworkType, MosaicModifyLevyTransaction, MosaicRemoveLevyTansaction, 
-    Account, MosaicId, MosaicLevy, TransactionHttp } from "tsjs-xpx-chain-sdk";
+import { Deadline, NetworkType, MosaicModifyLevyTransaction, MosaicRemoveLevyTransaction, 
+    Account, MosaicId, MosaicLevy, TransactionHttp 
+} from "tsjs-xpx-chain-sdk";
 
 const API_URL = 'http://localhost:3000';
 const networkType = NetworkType.TEST_NET;
@@ -10,7 +11,7 @@ const transactionHttp = new TransactionHttp(API_URL);
 
 const signerAccount = Account.createFromPrivateKey(
     '<your_privateKey>',
-    networkType);
+    networkType, 1);
 
 const mosaicId = new MosaicId("13bfc518e40549d7");
 
@@ -22,7 +23,7 @@ let mosaicModifyLevyTransaction = MosaicModifyLevyTransaction.create(
     networkType
 )
 
-let signedMosaicModifyLevyTransaction = signerAccount.sign(mosaicModifyLevyTransaction, generationHash);
+let signedMosaicModifyLevyTransaction = signerAccount.preV2Sign(mosaicModifyLevyTransaction, generationHash);
 
 console.log("MosaicModifyLevyTx Hash: ", signedMosaicModifyLevyTransaction.hash);
 
@@ -30,13 +31,13 @@ transactionHttp.announce(signedMosaicModifyLevyTransaction);
 
 
 // remove mosaic levy
-let mosaicRemoveLevyTransaction = MosaicRemoveLevyTansaction.create(
+let mosaicRemoveLevyTransaction = MosaicRemoveLevyTransaction.create(
     Deadline.create(),
     mosaicId,
     networkType
 )
 
-let signedMosaicRemoveLevyTransaction = signerAccount.sign(mosaicRemoveLevyTransaction, generationHash);
+let signedMosaicRemoveLevyTransaction = signerAccount.preV2Sign(mosaicRemoveLevyTransaction, generationHash);
 
 console.log("MosaicRemoveLevyTx Hash: ", signedMosaicRemoveLevyTransaction.hash);
 

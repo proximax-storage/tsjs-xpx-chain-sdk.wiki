@@ -3,7 +3,8 @@ Let say, as example, Alice and Bob wanted to exchange 2 asset between them. With
 ```typescript
 import { NetworkType, Mosaic, PlainMessage, Deadline, TransferTransaction, SignedTransaction,
     Account, PublicAccount, TransactionHttp, NamespaceId, UInt64, AggregateTransaction, TransactionMapping, 
-    CosignatureTransaction, CosignatureSignedTransaction, AggregateTransactionService } from "tsjs-xpx-chain-sdk";
+    CosignatureTransaction, CosignatureSignedTransaction, AggregateTransactionService 
+} from "tsjs-xpx-chain-sdk";
 
 let networkType = NetworkType.TEST_NET;
 const generationHash = "<please get it from 1st block>";
@@ -16,8 +17,8 @@ let transactionHttp = new TransactionHttp(apiUrl);
 let alicePrivateKey = "<alicePrivateKey>";
 let bobPublicKey = "<bobPublicKey>";
 
-let aliceAccount = Account.createFromPrivateKey(alicePrivateKey, networkType);
-let bobPublicAccount = PublicAccount.createFromPublicKey(bobPublicKey, networkType);
+let aliceAccount = Account.createFromPrivateKey(alicePrivateKey, networkType, 1);
+let bobPublicAccount = PublicAccount.createFromPublicKey(bobPublicKey, networkType, 1);
 
 let transferToBob = TransferTransaction.create(
     Deadline.create(), // default 2 hours
@@ -25,7 +26,8 @@ let transferToBob = TransferTransaction.create(
     [
         new Mosaic(new NamespaceId("alicecoin"), UInt64.fromUint(10)) // sending 10 alicecoin via namespace
     ],
-    PlainMessage.create("I am sending you 10 AliceCoin")
+    PlainMessage.create("I am sending you 10 AliceCoin"),
+    networkType
 )
 
 let transferToAlice = TransferTransaction.create(
@@ -34,21 +36,22 @@ let transferToAlice = TransferTransaction.create(
     [
         new Mosaic(new NamespaceId("bobcoin"), UInt64.fromUint(10)) // sending 10 bobcoin via namespace
     ],
-    PlainMessage.create("I am sending you 10 BobCoin")
+    PlainMessage.create("I am sending you 10 BobCoin"),
+    networkType
 )
 
 // Aggregate both transaction together as Aggregate Complete
-let aggregateTxn = AggregateTransaction.createComplete(
+let aggregateTxn = AggregateTransaction.createCompleteV1(
     Deadline.create(),
     [
-        transferToAlice.toAggregate(bobPublicAccount), // aggreagete and set bob account to sign this transaction
-        transferToBob.toAggregate(aliceAccount.publicAccount), // aggreagete and set Alice account to sign this transaction
+        transferToAlice.toAggregateV1(bobPublicAccount), // aggreagete and set bob account to sign this transaction
+        transferToBob.toAggregateV1(aliceAccount.publicAccount), // aggreagete and set Alice account to sign this transaction
     ],
     networkType
 )
 
 // Alice sign the aggregateTxn
-let aliceSignedAggregateTxn = aliceAccount.sign(aggregateTxn, generationHash);
+let aliceSignedAggregateTxn = aliceAccount.preV2Sign(aggregateTxn, generationHash);
 
 // Not announcing the transaction directly, as it will fail, it does not have the complete signature
 let payloadToCosign = aliceSignedAggregateTxn.payload;
@@ -62,10 +65,10 @@ let payloadToCosign = aliceSignedAggregateTxn.payload;
 let transaction = TransactionMapping.createFromPayload(payloadToCosign); // might need to cast to AggregateTransaction instance
 
 // if everything ok, cosign it
-let bobAccount = Account.createFromPrivateKey("<bobPrivateKey>", networkType);
+let bobAccount = Account.createFromPrivateKey("<bobPrivateKey>", networkType, 1);
 let cosignedSignature = CosignatureTransaction.signTransactionPayload(bobAccount, payloadToCosign, generationHash);
 
-cosignedSignature.signature // pass it back to Alice
+const cosignedSignatureFromBob = cosignedSignature.signature // pass it back to Alice
 cosignedSignature.signer // pass it back to Alice, optional
 
 // alternatively, can announce the transaction by Bob directly after gathered all cosigners signature
@@ -78,13 +81,13 @@ transactionHttp.announce(fullySignedAggregateTxn);
 //---------------------------------------------------------
 // Back to Alice
 
-let cosignedSignedTransaction = new CosignatureSignedTransaction(aliceSignedAggregateTxn.hash, cosignedSignatureFromBob, bobPublicAccount.publicKey);
+let cosignedSignedTransaction = CosignatureSignedTransaction.createFromAccVersion(aliceSignedAggregateTxn.hash, cosignedSignatureFromBob, 1, bobPublicAccount.publicKey);
 
 let fullySignedAggregateTxn = AggregateTransactionService.addCosignatures(aliceSignedAggregateTxn, [cosignedSignedTransaction]);
 
 // or you can recreate the transaction with the previous payload and sign again
-let recreatedUnsignedTransaction = TransactionMapping.createFromPayload(payloadToCosign); // might need to cast to AggregateTransaction instance
-let fullySignedAggregateTxn = recreatedUnsignedTransaction.signTransactionGivenSignatures(aliceAccount, [cosignedSignedTransaction], generationHash);
+let recreatedUnsignedTransaction = TransactionMapping.createFromPayload(payloadToCosign) as AggregateTransaction; // might need to cast to AggregateTransaction instance
+let fullySignedAggregateTxn = recreatedUnsignedTransaction.signTransactionGivenSignaturesV1(aliceAccount, [cosignedSignedTransaction], generationHash);
 
 // finally announce it 
 transactionHttp.announce(fullySignedAggregateTxn);

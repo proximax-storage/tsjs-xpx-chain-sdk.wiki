@@ -1,11 +1,14 @@
-import { AddExchangeOfferTransaction, ExchangeOfferTransaction, RemoveExchangeOfferTransaction, Deadline, Account, NetworkType, AddExchangeOffer, ExchangeOffer, RemoveExchangeOffer, UInt64, ExchangeOfferType, MosaicId, MosaicNonce } from 'tsjs-xpx-chain-sdk';
+import { AddExchangeOfferTransaction, ExchangeOfferTransaction, 
+    RemoveExchangeOfferTransaction, Deadline, Account, NetworkType, AddExchangeOffer, 
+    ExchangeOffer, RemoveExchangeOffer, UInt64, ExchangeOfferType, MosaicId, MosaicNonce 
+} from 'tsjs-xpx-chain-sdk';
 import { Network } from '../utils';
 
 const network = new Network('http://localhost:3000');
 
 const alice = Account.createFromPrivateKey(
     'c6f77df1c55b84a7673561eb221c282edb8d9a3f4d66f9320b85736d2e3cdeda',
-    NetworkType.MIJIN_TEST);
+    NetworkType.MIJIN_TEST, 1);
 
 const aliceMosaicId = new MosaicId([
     3205233868,
@@ -14,7 +17,7 @@ const aliceMosaicId = new MosaicId([
 
 const bob = Account.createFromPrivateKey(
     '7ad5e23f2e71e7a470deaa0f4f85c414ff915d8a670a598c6600c461b72e9f18',
-    NetworkType.MIJIN_TEST);
+    NetworkType.MIJIN_TEST, 1);
 
 
 // SELL OFFER
@@ -36,7 +39,7 @@ const addExchangeSellOffer = () => {
         NetworkType.MIJIN_TEST
     );
     return network.networkProperties.then(networkProperties => {
-        const signedTx = alice.sign(tx, networkProperties.generationHash);
+        const signedTx = alice.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);
@@ -61,7 +64,7 @@ const exchangeSellOffer = () => {
         NetworkType.MIJIN_TEST
     );
     return network.networkProperties.then(networkProperties => {
-        const signedTx = bob.sign(tx, networkProperties.generationHash);
+        const signedTx = bob.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);
@@ -83,7 +86,7 @@ const removeExchangeSellOffer = () => {
         NetworkType.MIJIN_TEST
     );
     return network.networkProperties.then(networkProperties => {
-        const signedTx = alice.sign(tx, networkProperties.generationHash);
+        const signedTx = alice.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);
@@ -112,7 +115,7 @@ const addExchangeBuyOffer = () => {
     );
 
     return network.networkProperties.then(networkProperties => {
-        const signedTx = bob.sign(tx, networkProperties.generationHash);
+        const signedTx = bob.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);
@@ -137,7 +140,7 @@ const exchangeBuyOffer = () => {
         NetworkType.MIJIN_TEST
     );
     return network.networkProperties.then(networkProperties => {
-        const signedTx = alice.sign(tx, networkProperties.generationHash);
+        const signedTx = alice.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);
@@ -159,7 +162,7 @@ const removeExchangeBuyOffer = () => {
         NetworkType.MIJIN_TEST
     );
     return network.networkProperties.then(networkProperties => {
-        const signedTx = bob.sign(tx, networkProperties.generationHash);
+        const signedTx = bob.preV2Sign(tx, networkProperties.generationHash);
         return network.announceAndWaitForConfirmation(signedTx).then(tx => {
             console.log('Confirmed:');
             console.log(tx);

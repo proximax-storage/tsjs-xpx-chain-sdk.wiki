@@ -8,52 +8,72 @@ const getNamespaceInformation = () => {
         2434186742,
         3220914849
     ]);
-    namespaceHttp.getNamespace(namespaceId).subscribe(namespaceInfo => {
-        console.log(namespaceInfo);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    namespaceHttp.getNamespace(namespaceId).subscribe({
+        next: namespaceInfo => {
+            console.log(namespaceInfo);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
 const getNamespacesAnAccountOwns = () => {
     const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
-    namespaceHttp.getNamespacesFromAccount(address).subscribe(namespaceInfos => {
-        console.log(namespaceInfos);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    namespaceHttp.getNamespacesFromAccount(address).subscribe({
+        next: namespaceInfos => {
+            console.log(namespaceInfos);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
 const getNamespacesMultipleAccountsOwn = () => {
     const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
-    namespaceHttp.getNamespacesFromAccounts([address]).subscribe(namespaceInfos => {
-        console.log(namespaceInfos);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    namespaceHttp.getNamespacesFromAccounts([address]).subscribe({
+        next: namespaceInfos => {
+            console.log(namespaceInfos);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
 const getReadableNamesForSetOfNamespaces = () => {
     const address = Address.createFromRawAddress('SARNASAS2BIAB6LMFA3FPMGBPGIJGK6IJETM3ZSP');
-    namespaceHttp.getNamespacesFromAccount(address).subscribe(namespaceInfos => {
-        namespaceHttp.getNamespacesName(namespaceInfos.map(namespaceInfo => namespaceInfo.id))
-        .subscribe(namespaceNames => {
-            console.log(namespaceNames);
-        }, error => {
+    namespaceHttp.getNamespacesFromAccount(address).subscribe({
+        next: namespaceInfos => {
+            namespaceHttp.getNamespacesName(namespaceInfos.map(namespaceInfo => namespaceInfo.id))
+            .subscribe({
+                next: namespaceNames => {
+                    console.log(namespaceNames);
+                }, 
+                error: error => {
+                    console.error(error);
+                }, 
+                complete: () => {
+                    console.log('done.');
+                }
+            });
+        }, 
+        error: error => {
             console.error(error);
-        }, () => {
-            console.log('done.');
-        });
-    }, error => {
-        console.error(error);
-    }, () => {
-        // console.log('done.');
+        }, 
+        complete: () => {
+            // console.log('done.');
+        }
     })
 }
 

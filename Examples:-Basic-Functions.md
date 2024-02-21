@@ -24,11 +24,12 @@ const generateAddressFromPrivateKey = () => {
     const privateKey = '6CC71F8B5A1B6A6A614497F22D066D8457AB4434CB0F3B6452AA555E49048E8A';
     console.log(privateKey);
 
-    const accountFromPrivateKey = Account.createFromPrivateKey(privateKey, NETWORK_TYPE);
+    const accountFromPrivateKey = Account.createFromPrivateKey(privateKey, NETWORK_TYPE, 1);
     console.log(accountFromPrivateKey.address);
 }
 
 generateNewAccount();
 generateAddressFromPublicKey();
 generateAddressFromPrivateKey();
+
 ```

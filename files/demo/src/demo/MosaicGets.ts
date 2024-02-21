@@ -10,13 +10,17 @@ const getMosaicInformation = () => {
         231112638
     ]);
 
-    mosaicHttp.getMosaic(mosaicId).subscribe(mosaicInfo => {
-        console.log(mosaicInfo.mosaicId.toHex());
-        console.log(mosaicInfo);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    mosaicHttp.getMosaic(mosaicId).subscribe({
+        next: mosaicInfo => {
+            console.log(mosaicInfo.mosaicId.toHex());
+            console.log(mosaicInfo);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
@@ -30,12 +34,16 @@ const getMosaicsInformationForSetOfMosaics = () => {
         519256100,
         642862634
     ]);
-    mosaicHttp.getMosaics([mosaicId1, mosaicId2]).subscribe(mosaicInfo => {
-        console.log(mosaicInfo);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    mosaicHttp.getMosaics([mosaicId1, mosaicId2]).subscribe({
+        next: mosaicInfo => {
+            console.log(mosaicInfo);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
@@ -48,12 +56,16 @@ const getMosaicNames = () => {
         519256100,
         642862634
     ]);
-    mosaicHttp.getMosaicsNames([mosaicId1, mosaicId2]).subscribe(mosaicNames => {
-        console.log(mosaicNames);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    mosaicHttp.getMosaicsNames([mosaicId1, mosaicId2]).subscribe({
+        next: mosaicNames => {
+            console.log(mosaicNames);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete:() => {
+            console.log('done.');
+        }
     })
 }
 
@@ -62,12 +74,16 @@ const getMosaicLevy = () => {
         481110499,
         231112638
     ]);
-    mosaicHttp.getMosaicLevy(mosaicId1).subscribe(mosaicLevy => {
-        console.log(mosaicLevy);
-    }, error => {
-        console.error(error); // will return 404 if no levy found
-    }, () => {
-        console.log('done.');
+    mosaicHttp.getMosaicLevy(mosaicId1).subscribe({
+        next: mosaicLevy => {
+            console.log(mosaicLevy);
+        }, 
+        error: error => {
+            console.error(error); // will return 404 if no levy found
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 
@@ -76,12 +92,16 @@ const getMosaicRichlist = () => {
         481110499,
         231112638
     ]);
-    mosaicHttp.getMosaicRichlist(mosaicId1).subscribe(richlistEntries => {
-        console.log(richlistEntries);
-    }, error => {
-        console.error(error);
-    }, () => {
-        console.log('done.');
+    mosaicHttp.getMosaicRichlist(mosaicId1).subscribe({
+        next: richlistEntries => {
+            console.log(richlistEntries);
+        }, 
+        error: error => {
+            console.error(error);
+        }, 
+        complete: () => {
+            console.log('done.');
+        }
     })
 }
 

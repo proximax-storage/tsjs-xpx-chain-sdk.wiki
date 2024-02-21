@@ -1,4 +1,7 @@
-import { TransferTransaction, Deadline, Account, NetworkType, PlainMessage, RegisterNamespaceTransaction, UInt64, AliasActionType, Mosaic, MosaicId, AddressAliasTransaction } from 'tsjs-xpx-chain-sdk';
+import { TransferTransaction, Deadline, Account, NetworkType, 
+    PlainMessage, RegisterNamespaceTransaction, UInt64, AliasActionType, 
+    Mosaic, MosaicId, AddressAliasTransaction 
+} from 'tsjs-xpx-chain-sdk';
 import { Network } from '../utils';
 
 const network = new Network('http://localhost:3000');
@@ -6,7 +9,7 @@ const NETWORK_TYPE = NetworkType.MIJIN_TEST;
 
 const sender = Account.createFromPrivateKey(
     '28FCECEA252231D2C86E1BCF7DD541552BDBBEFBB09324758B3AC199B4AA7B78',
-    NETWORK_TYPE);
+    NETWORK_TYPE, 1);
 
 // prepare environment
 
@@ -18,7 +21,7 @@ const registerNamespaceTx = RegisterNamespaceTransaction.createRootNamespace(
 );
 
 network.networkProperties.then(props => {
-    const signedRegisterRootNamespace = sender.sign(registerNamespaceTx, props.generationHash);
+    const signedRegisterRootNamespace = sender.preV2Sign(registerNamespaceTx, props.generationHash);
 
     // register root namespace
     network.announceAndWaitForConfirmation(signedRegisterRootNamespace).then(_ => {
@@ -29,7 +32,7 @@ network.networkProperties.then(props => {
             NETWORK_TYPE
         )
 
-        const signedRegisterSubnamespaceTransaction = sender.sign(registerSubNamespaceTx, props.generationHash);
+        const signedRegisterSubnamespaceTransaction = sender.preV2Sign(registerSubNamespaceTx, props.generationHash);
 
         // register sub-namespace
         network.announceAndWaitForConfirmation(signedRegisterSubnamespaceTransaction).then(_ => {
@@ -47,7 +50,7 @@ network.networkProperties.then(props => {
                         )
 
                         // link address to namespace
-                        const signedLinkAddress = sender.sign(linkAddress, props.generationHash)
+                        const signedLinkAddress = sender.preV2Sign(linkAddress, props.generationHash)
                         network.announceAndWaitForConfirmation(signedLinkAddress). then(_ => {
                             // environment prepared, now we can make te actual transfer transaction to an address alias
                             const txToAlias = TransferTransaction.create(
@@ -61,7 +64,7 @@ network.networkProperties.then(props => {
                                 NETWORK_TYPE
                             )
 
-                            const signedTxToAlias = sender.sign(txToAlias, props.generationHash);
+                            const signedTxToAlias = sender.preV2Sign(txToAlias, props.generationHash);
 
                             network.announceAndWaitForConfirmation(signedTxToAlias).then(tx => {
                                 console.log('Confirmed:');
