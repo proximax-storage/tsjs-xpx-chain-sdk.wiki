@@ -93,29 +93,33 @@ export class Network {
                         reject(txStatusError.status);
                     }
                 });
-                const sub = this.api.listener.confirmed(PublicAccount.createFromPublicKey(signedTx.signer, signedTx.networkType).address).subscribe(confirmedTx => {
-                    if (confirmedTx && confirmedTx.transactionInfo && confirmedTx.transactionInfo.hash === signedTx.hash) {
-                        // console.log('confirmed: ' + JSON.stringify(confirmedTx));
-                        sub.unsubscribe();
-                        status.unsubscribe();
-                        resolve(confirmedTx);
-                    }
-                }, error => {
-                    // console.error('subscription failed');
-                    if (sub) {
-                        sub.unsubscribe();
-                    }
-                    if (status) {
-                        status.unsubscribe();
-                    }
-                    reject(error);
-                }, () => {
-                    // console.log('subscription finished');
-                    if (sub){
-                        sub.unsubscribe();
-                    }
-                    if (status) {
-                        status.unsubscribe();
+                const sub = this.api.listener.confirmed(PublicAccount.createFromPublicKey(signedTx.signer, signedTx.networkType).address).subscribe({
+                    next: confirmedTx => {
+                        if (confirmedTx && confirmedTx.transactionInfo && confirmedTx.transactionInfo.hash === signedTx.hash) {
+                            // console.log('confirmed: ' + JSON.stringify(confirmedTx));
+                            sub.unsubscribe();
+                            status.unsubscribe();
+                            resolve(confirmedTx);
+                        }
+                    }, 
+                    error: error => {
+                        // console.error('subscription failed');
+                        if (sub) {
+                            sub.unsubscribe();
+                        }
+                        if (status) {
+                            status.unsubscribe();
+                        }
+                        reject(error);
+                    }, 
+                    complete: () => {
+                        // console.log('subscription finished');
+                        if (sub){
+                            sub.unsubscribe();
+                        }
+                        if (status) {
+                            status.unsubscribe();
+                        }
                     }
                 });
 
