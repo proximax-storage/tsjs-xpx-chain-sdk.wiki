@@ -1,9 +1,12 @@
 ```typescript
 import {Account, NetworkType, Address} from 'tsjs-xpx-chain-sdk';
 
-const NETWORK_TYPE = NetworkType.MIJIN_TEST;
+const NETWORK_TYPE = NetworkType.TEST_NET;
 
 const generateNewAccount = () => {
+    // LTS version will create account v1
+    // For Newer version, please specify account version
+    // Account.generateNewAccount(NETWORK_TYPE, <1 or 2>)
     const newAccount = Account.generateNewAccount(NETWORK_TYPE);
 
     console.log('address:     ' + newAccount.address.plain());
@@ -24,6 +27,8 @@ const generateAddressFromPrivateKey = () => {
     const privateKey = '6CC71F8B5A1B6A6A614497F22D066D8457AB4434CB0F3B6452AA555E49048E8A';
     console.log(privateKey);
 
+    // LTS version, please set account version to 1
+    // For Newer version, please specify account version, 1 or 2
     const accountFromPrivateKey = Account.createFromPrivateKey(privateKey, NETWORK_TYPE, 1);
     console.log(accountFromPrivateKey.address);
 }
